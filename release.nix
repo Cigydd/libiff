@@ -1,7 +1,10 @@
 { nixpkgs ? <nixpkgs>
 , systems ? [ "i686-linux" "x86_64-linux" ]
 , buildForAmiga ? false
+, buildForWindows ? false
 , amigaosenvPath ? <amigaosenv>
+, libiff ? { outPath = ./.; rev = 1234; }
+, officialRelease ? false
 }:
 
 let
@@ -11,10 +14,6 @@ let
   
   jobs = rec {
     tarball =
-      { libiff ? {outPath = ./.; rev = 1234;}
-      , officialRelease ? false
-      }:
-
       with pkgs;
 
       releaseTools.sourceTarball {
@@ -26,8 +25,6 @@ let
       };
       
     build =
-      { tarball ? jobs.tarball {} }:
-      
       (pkgs.lib.genAttrs systems (system:
         with import nixpkgs { inherit system; };
         
@@ -35,8 +32,24 @@ let
           name = "libiff";
           inherit version;
           src = tarball;
+          CFLAGS = "-ansi -pedantic -Wall";
         }
       )) //
+      (pkgs.lib.optionalAttrs (buildForWindows) { i686-windows =
+         pkgs.dotnetenv.buildSolution {
+           name = "libiff";
+           src = ./.;
+           baseDir = "src";
+           slnFile = "libiff.sln";
+           preBuild = ''
+             sed "s/@IFF_BIG_ENDIAN@/0/" libiff/ifftypes.h.in > libiff/ifftypes.h
+           '';
+           postInstall = ''
+             mkdir -p $out/include/libiff
+             cp -v libiff/*.h $out/include/libiff
+           '';
+         };
+        }) //
       (pkgs.lib.optionalAttrs (buildForAmiga)
         (let
           amigaosenv = import amigaosenvPath {

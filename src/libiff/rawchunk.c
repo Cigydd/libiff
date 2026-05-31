@@ -19,6 +19,7 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+#include "StdAfx.h"
 #include "rawchunk.h"
 #include <stdlib.h>
 #include <string.h>
@@ -59,7 +60,7 @@ IFF_RawChunk *IFF_readRawChunk(FILE *file, const char *chunkId, const IFF_Long c
 	
     /* Read remaining bytes verbatim */
 	
-    if(fread(chunkData, sizeof(IFF_UByte), chunkSize, file) < chunkSize)
+    if(fread(chunkData, sizeof(IFF_UByte), chunkSize, file) < (unsigned int)chunkSize)
     {
 	IFF_error("Error reading raw chunk body of chunk: '");
 	IFF_errorId(chunkId);
@@ -84,7 +85,7 @@ IFF_RawChunk *IFF_readRawChunk(FILE *file, const char *chunkId, const IFF_Long c
 
 int IFF_writeRawChunk(FILE *file, const IFF_RawChunk *rawChunk)
 {
-    if(fwrite(rawChunk->chunkData, sizeof(IFF_UByte), rawChunk->chunkSize, file) < rawChunk->chunkSize)
+    if(fwrite(rawChunk->chunkData, sizeof(IFF_UByte), rawChunk->chunkSize, file) < (unsigned int)rawChunk->chunkSize)
     {
 	IFF_error("Error writing raw chunk body of chunk '");
 	IFF_errorId(rawChunk->chunkId);
@@ -111,7 +112,7 @@ void IFF_printText(const IFF_RawChunk *rawChunk, const unsigned int indentLevel)
     IFF_printIndent(stdout, indentLevel, "text = '\n");
     IFF_printIndent(stdout, indentLevel + 1, "");
 	
-    for(i = 0; i < rawChunk->chunkSize; i++)
+    for(i = 0; i < (unsigned int)rawChunk->chunkSize; i++)
         printf("%c", rawChunk->chunkData[i]);
 
     printf("\n");
@@ -126,7 +127,7 @@ void IFF_printRaw(const IFF_RawChunk *rawChunk, const unsigned int indentLevel)
     IFF_printIndent(stdout, indentLevel, "bytes = \n");
     IFF_printIndent(stdout, indentLevel + 1, "");
 	
-    for(i = 0; i < rawChunk->chunkSize; i++)
+    for(i = 0; i < (unsigned int)rawChunk->chunkSize; i++)
     {
 	if(i > 0 && i % 10 == 0)
 	{

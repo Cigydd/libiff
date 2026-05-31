@@ -19,6 +19,7 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+#include "StdAfx.h"
 #include "extension.h"
 #include <stdlib.h>
 #include "id.h"
@@ -38,7 +39,7 @@ const static IFF_FormExtension *getFormExtensions(const char *formType, const IF
     
     key.formType = formType;
     
-    result = bsearch(&key, extension, extensionLength, sizeof(IFF_Extension), &compareExtension);
+    result = (IFF_Extension *)bsearch(&key, extension, extensionLength, sizeof(IFF_Extension), &compareExtension);
 
     if(result == NULL)
     {
@@ -65,7 +66,7 @@ const static IFF_FormExtension *getFormExtension(const char *chunkId, const IFF_
     IFF_FormExtension key;
     key.chunkId = chunkId;
     
-    return bsearch(&key, formExtension, formExtensionLength, sizeof(IFF_FormExtension), &compareFormExtension);
+    return (const IFF_FormExtension *)bsearch(&key, formExtension, formExtensionLength, sizeof(IFF_FormExtension), &compareFormExtension);
 }
 
 const IFF_FormExtension *IFF_findFormExtension(const char *formType, const char *chunkId, const IFF_Extension *extension, const unsigned int extensionLength)

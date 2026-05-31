@@ -19,13 +19,14 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+#include "StdAfx.h"
 #include "id.h"
 #include <string.h>
 #include "error.h"
 
 void IFF_createId(IFF_ID id, const char *idString)
 {
-    strncpy(id, idString, IFF_ID_SIZE);
+    strncpy_s(id, IFF_ID_SIZE, idString, IFF_ID_SIZE);
 }
 
 int IFF_compareId(const IFF_ID id1, const char* id2)

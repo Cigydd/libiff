@@ -19,6 +19,7 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+#include "StdAfx.h"
 #include "cat.h"
 #include "id.h"
 #include "form.h"

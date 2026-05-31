@@ -19,6 +19,7 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+#include "StdAfx.h"
 #include "io.h"
 #include "error.h"
 
@@ -55,7 +56,7 @@ int IFF_readUWord(FILE *file, IFF_UWord *value, const IFF_ID chunkId, const char
     
     if(fread(&readUWord, sizeof(IFF_UWord), 1, file) == 1)
     {
-#if IFF_BIG_ENDIAN == 1
+#ifdef IFF_BIG_ENDIAN
 	*value = readUWord;
 #else
 	/* Byte swap it */
@@ -73,7 +74,7 @@ int IFF_readUWord(FILE *file, IFF_UWord *value, const IFF_ID chunkId, const char
 
 int IFF_writeUWord(FILE *file, const IFF_UWord value, const IFF_ID chunkId, const char *attributeName)
 {
-#if IFF_BIG_ENDIAN == 1
+#ifdef IFF_BIG_ENDIAN
     IFF_UWord writeUWord = value;
 #else
     /* Byte swap it */
@@ -95,7 +96,7 @@ int IFF_readWord(FILE *file, IFF_Word *value, const IFF_ID chunkId, const char *
     
     if(fread(&readWord, sizeof(IFF_Word), 1, file) == 1)
     {
-#if IFF_BIG_ENDIAN == 1
+#ifdef IFF_BIG_ENDIAN
 	*value = readWord;
 #else
 	/* Byte swap it */
@@ -112,7 +113,7 @@ int IFF_readWord(FILE *file, IFF_Word *value, const IFF_ID chunkId, const char *
 
 int IFF_writeWord(FILE *file, const IFF_Word value, const IFF_ID chunkId, const char *attributeName)
 {
-#if IFF_BIG_ENDIAN == 1
+#ifdef IFF_BIG_ENDIAN
     IFF_Word writeWord = value;
 #else
     IFF_Word writeWord = (value & 0xff) << 8 | (value & 0xff00) >> 8;
@@ -133,7 +134,7 @@ int IFF_readULong(FILE* file, IFF_ULong *value, const IFF_ID chunkId, const char
     
     if(fread(&readValue, sizeof(IFF_ULong), 1, file) == 1)
     {
-#if IFF_BIG_ENDIAN == 1
+#ifdef IFF_BIG_ENDIAN
 	*value = readValue;
 #else
 	/* Byte swap it */
@@ -150,7 +151,7 @@ int IFF_readULong(FILE* file, IFF_ULong *value, const IFF_ID chunkId, const char
 
 int IFF_writeULong(FILE *file, const IFF_ULong value, const IFF_ID chunkId, const char *attributeName)
 {
-#if IFF_BIG_ENDIAN == 1
+#ifdef IFF_BIG_ENDIAN
     IFF_ULong writeValue = value;
 #else
     /* Byte swap it */
@@ -172,7 +173,7 @@ int IFF_readLong(FILE* file, IFF_Long *value, const IFF_ID chunkId, const char *
     
     if(fread(&readValue, sizeof(IFF_Long), 1, file) == 1)
     {
-#if IFF_BIG_ENDIAN == 1
+#ifdef IFF_BIG_ENDIAN
 	*value = readValue;
 #else
 	/* Byte swap it */
@@ -189,7 +190,7 @@ int IFF_readLong(FILE* file, IFF_Long *value, const IFF_ID chunkId, const char *
 
 int IFF_writeLong(FILE *file, const IFF_Long value, const IFF_ID chunkId, const char *attributeName)
 {
-#if IFF_BIG_ENDIAN == 1
+#ifdef IFF_BIG_ENDIAN
     IFF_Long writeValue = value;
 #else
     /* Byte swap it */

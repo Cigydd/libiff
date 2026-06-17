@@ -19,7 +19,7 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-#include "StdAfx.h"
+#include "iff_compat.h"
 #include "iff.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -80,15 +80,10 @@ int IFF_writeFd(FILE *file, const IFF_Chunk *chunk, const IFF_Extension *extensi
 
 int IFF_write(const char *filename, const IFF_Chunk *chunk, const IFF_Extension *extension, const unsigned int extensionLength)
 {
-<<<<<<< HEAD
-    int status = TRUE;
-    FILE *file;
-	fopen_s(&file, filename, "wb");
-=======
     int status;
-    FILE *file = fopen(filename, "wb");
->>>>>>> origin/master
-    
+    FILE *file;
+    fopen_s(&file, filename, "wb");
+
     if(file == NULL)
     {
         IFF_error("ERROR: cannot open file: %s\n", filename);

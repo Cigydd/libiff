@@ -19,7 +19,7 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-#include "StdAfx.h"
+#include "iff_compat.h"
 #include "chunk.h"
 #include <string.h>
 #include <stdlib.h>
